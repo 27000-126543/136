@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
 } from 'sequelize-typescript';
 import { TradeType } from '@shared/types';
 
@@ -29,6 +28,12 @@ export interface PriceHistoryCreationAttributes
   paranoid: true,
   timestamps: true,
   underscored: true,
+  indexes: [
+    { fields: ['item_type'] },
+    { fields: ['item_name'] },
+    { fields: ['price'] },
+    { fields: ['traded_at'] },
+  ],
 })
 export class PriceHistory
   extends Model<PriceHistoryAttributes, PriceHistoryCreationAttributes>
@@ -41,21 +46,18 @@ export class PriceHistory
   })
   declare id: string;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(TradeType)),
     allowNull: false,
   })
   declare itemType: TradeType;
 
-  @Index
   @Column({
     type: DataType.STRING(200),
     allowNull: false,
   })
   declare itemName: string;
 
-  @Index
   @Column({
     type: DataType.BIGINT,
     allowNull: false,
@@ -75,7 +77,6 @@ export class PriceHistory
   })
   declare quantity: number;
 
-  @Index
   @Column({
     type: DataType.DATE,
     allowNull: false,

@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   ForeignKey,
   BelongsTo,
 } from 'sequelize-typescript';
@@ -32,6 +31,11 @@ export interface BuildingContributionCreationAttributes
   paranoid: true,
   timestamps: true,
   underscored: true,
+  indexes: [
+    { fields: ['building_id'] },
+    { fields: ['disciple_id'] },
+    { fields: ['contributed_at'] },
+  ],
 })
 export class BuildingContribution
   extends Model<BuildingContributionAttributes, BuildingContributionCreationAttributes>
@@ -45,7 +49,6 @@ export class BuildingContribution
   declare id: string;
 
   @ForeignKey(() => Building)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -56,7 +59,6 @@ export class BuildingContribution
   declare building?: Building;
 
   @ForeignKey(() => Disciple)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -83,7 +85,6 @@ export class BuildingContribution
   })
   declare materials: Record<string, number>;
 
-  @Index
   @Column({
     type: DataType.DATE,
     allowNull: false,

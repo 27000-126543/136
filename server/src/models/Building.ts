@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   HasMany,
   ForeignKey,
   BelongsTo,
@@ -34,10 +33,9 @@ export interface BuildingCreationAttributes
   timestamps: true,
   underscored: true,
   indexes: [
-    {
-      unique: true,
-      fields: ['sect_id', 'type'],
-    },
+    { unique: true, fields: ['sect_id', 'type'] },
+    { fields: ['sect_id'] },
+    { fields: ['type'] },
   ],
 })
 export class Building
@@ -52,7 +50,6 @@ export class Building
   declare id: string;
 
   @ForeignKey(() => Sect)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -62,7 +59,6 @@ export class Building
   @BelongsTo(() => Sect, { foreignKey: 'sectId', as: 'sect' })
   declare sect?: Sect;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(BuildingType)),
     allowNull: false,

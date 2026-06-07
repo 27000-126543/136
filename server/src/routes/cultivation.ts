@@ -4,6 +4,7 @@ import { asyncHandler } from '@/middleware/errorHandler';
 import { validateBody, validateParams, validateQuery } from '@/middleware/validation';
 import { authenticate, requireSectMembership, requireSectElderOrMaster } from '@/middleware/auth';
 import { BuildingService, CultivationService, DiscipleService } from '@/services';
+import { SkillType } from '@shared/types';
 
 const router = Router();
 
@@ -123,8 +124,8 @@ router.get(
   asyncHandler(async (req, res) => {
     const result = await BuildingService.getContributionHistory(
       req.params.buildingId,
-      req.query.page as number,
-      req.query.pageSize as number
+      Number(req.query.page),
+      Number(req.query.pageSize)
     );
     res.json({ data: result });
   })
@@ -183,7 +184,7 @@ router.get(
   asyncHandler(async (req, res) => {
     const skills = await CultivationService.getAvailableSkills(
       req.user!.sectId!,
-      req.query.type as string
+      req.query.type as SkillType
     );
     res.json({ data: skills });
   })
@@ -278,7 +279,7 @@ router.get(
   requireSectMembership,
   validateParams(discipleIdParamSchema),
   asyncHandler(async (req, res) => {
-    const power = await CultivationService.calculateDisciplePower(req.params.discipleId);
+    const power = await CultivationService.updateDisciplePower(req.params.discipleId);
     res.json({ data: { power } });
   })
 );

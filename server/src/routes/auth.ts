@@ -33,14 +33,14 @@ router.post(
   '/register',
   validateBody(registerSchema),
   asyncHandler(async (req, res) => {
-    const { user, token } = await AuthService.register(
+    const user = await AuthService.register(
       req.body.username,
       req.body.email,
       req.body.password,
       req.body.nickname
     );
     res.status(201).json({
-      data: { user, token },
+      data: { user },
       message: '注册成功',
     });
   })

@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   HasMany,
   ForeignKey,
   BelongsTo,
@@ -46,6 +45,15 @@ export interface DiscipleCreationAttributes
   paranoid: true,
   timestamps: true,
   underscored: true,
+  indexes: [
+    { fields: ['name'] },
+    { fields: ['sect_id'] },
+    { fields: ['user_id'] },
+    { fields: ['loyalty'] },
+    { fields: ['power'] },
+    { fields: ['is_defected'] },
+    { fields: ['master_id'] },
+  ],
 })
 export class Disciple
   extends Model<DiscipleAttributes, DiscipleCreationAttributes>
@@ -58,7 +66,6 @@ export class Disciple
   })
   declare id: string;
 
-  @Index
   @Column({
     type: DataType.STRING(50),
     allowNull: false,
@@ -66,7 +73,6 @@ export class Disciple
   declare name: string;
 
   @ForeignKey(() => Sect)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -77,7 +83,6 @@ export class Disciple
   declare sect?: Sect;
 
   @ForeignKey(() => User)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: true,
@@ -113,7 +118,6 @@ export class Disciple
   })
   declare talent: Talent;
 
-  @Index
   @Column({
     type: DataType.INTEGER,
     allowNull: false,
@@ -125,7 +129,6 @@ export class Disciple
   })
   declare loyalty: number;
 
-  @Index
   @Column({
     type: DataType.BIGINT,
     allowNull: false,
@@ -142,7 +145,6 @@ export class Disciple
   })
   declare position: Position;
 
-  @Index
   @Column({
     type: DataType.BOOLEAN,
     allowNull: false,
@@ -164,7 +166,6 @@ export class Disciple
   declare leakedSkills: string[];
 
   @ForeignKey(() => User)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,

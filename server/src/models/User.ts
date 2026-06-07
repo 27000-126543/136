@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   HasOne,
   HasMany,
   ForeignKey,
@@ -48,6 +47,14 @@ export interface UserCreationAttributes
   paranoid: true,
   timestamps: true,
   underscored: true,
+  indexes: [
+    { unique: true, fields: ['username'] },
+    { unique: true, fields: ['email'] },
+    { fields: ['nickname'] },
+    { fields: ['sect_id'] },
+    { fields: ['role'] },
+    { fields: ['is_online'] },
+  ],
 })
 export class User
   extends Model<UserAttributes, UserCreationAttributes>
@@ -60,7 +67,6 @@ export class User
   })
   declare id: string;
 
-  @Index({ unique: true })
   @Column({
     type: DataType.STRING(50),
     allowNull: false,
@@ -70,7 +76,6 @@ export class User
   })
   declare username: string;
 
-  @Index({ unique: true })
   @Column({
     type: DataType.STRING(100),
     allowNull: false,
@@ -86,7 +91,6 @@ export class User
   })
   declare password: string;
 
-  @Index
   @Column({
     type: DataType.STRING(50),
     allowNull: false,
@@ -100,7 +104,6 @@ export class User
   declare avatar?: string;
 
   @ForeignKey(() => Sect)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: true,
@@ -110,7 +113,6 @@ export class User
   @BelongsTo(() => Sect, { foreignKey: 'sectId', as: 'sect' })
   declare sect?: Sect;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(UserRole)),
     allowNull: false,
@@ -154,7 +156,6 @@ export class User
   })
   declare lastLoginAt?: Date;
 
-  @Index
   @Column({
     type: DataType.BOOLEAN,
     allowNull: false,

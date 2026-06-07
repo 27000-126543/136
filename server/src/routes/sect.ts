@@ -99,13 +99,11 @@ router.get(
   validateQuery(listSectsSchema),
   asyncHandler(async (req, res) => {
     const result = await SectService.listSects(
-      req.query.page as number,
-      req.query.pageSize as number,
+      Number(req.query.page),
+      Number(req.query.pageSize),
       {
         purpose: req.query.purpose as string,
         style: req.query.style as string,
-        sortBy: req.query.sortBy as string,
-        sortOrder: req.query.sortOrder as string,
       }
     );
     res.json({ data: result });
@@ -172,6 +170,13 @@ router.post(
       name: req.body.name,
       talent: req.body.talent,
       loyalty: req.body.loyalty,
+      level: 1,
+      exp: 0,
+      masterId: req.user!.userId,
+      power: 0,
+      position: { x: 0, y: 0 },
+      isDefected: false,
+      leakedSkills: [],
     });
     res.status(201).json({ data: disciple, message: '弟子招收成功' });
   })
@@ -225,11 +230,11 @@ router.get(
   asyncHandler(async (req, res) => {
     const result = await DiscipleService.getDisciplesBySect(
       req.params.sectId,
-      req.query.page as number,
-      req.query.pageSize as number,
       {
-        sortBy: req.query.sortBy as string,
-        sortOrder: req.query.sortOrder as string,
+        page: Number(req.query.page),
+        pageSize: Number(req.query.pageSize),
+        sortBy: req.query.sortBy as 'level' | 'power' | 'loyalty' | 'createdAt',
+        sortOrder: req.query.sortOrder as 'ASC' | 'DESC',
       }
     );
     res.json({ data: result });

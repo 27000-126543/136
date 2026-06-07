@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   ForeignKey,
   BelongsTo,
   HasOne,
@@ -55,6 +54,12 @@ export interface SectWarCreationAttributes
   paranoid: true,
   timestamps: true,
   underscored: true,
+  indexes: [
+    { fields: ['attacker_sect_id'] },
+    { fields: ['defender_sect_id'] },
+    { fields: ['status'] },
+    { fields: ['start_time'] },
+  ],
 })
 export class SectWar
   extends Model<SectWarAttributes, SectWarCreationAttributes>
@@ -68,7 +73,6 @@ export class SectWar
   declare id: string;
 
   @ForeignKey(() => Sect)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -79,7 +83,6 @@ export class SectWar
   declare attackerSect?: Sect;
 
   @ForeignKey(() => Sect)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -131,7 +134,6 @@ export class SectWar
   })
   declare defenderAdvantage: number;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(WarStatus)),
     allowNull: false,
@@ -139,7 +141,6 @@ export class SectWar
   })
   declare status: WarStatus;
 
-  @Index
   @Column({
     type: DataType.DATE,
     allowNull: false,

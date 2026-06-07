@@ -2,8 +2,9 @@ import { Router } from 'express';
 import Joi from 'joi';
 import { asyncHandler } from '@/middleware/errorHandler';
 import { validateBody, validateParams, validateQuery } from '@/middleware/validation';
-import { authenticate, requireSectMembership, requireSectElderOrMaster } from '@/middleware/auth';
+import { authenticate, requireSectMembership, requireSectElderOrMaster, requireSectMaster } from '@/middleware/auth';
 import { TaskService, WarService } from '@/services';
+import { TaskStatus, TaskType, WarStatus } from '@shared/types';
 
 const router = Router();
 
@@ -97,14 +98,11 @@ router.get(
   asyncHandler(async (req, res) => {
     const result = await TaskService.getAvailableTasks(
       {
-        type: req.query.type as string,
-        difficulty: req.query.difficulty as number,
-        status: req.query.status as string,
-        sortBy: req.query.sortBy as string,
-        sortOrder: req.query.sortOrder as string,
+        type: req.query.type as TaskType,
+        difficultyMin: Number(req.query.difficulty),
       },
-      req.query.page as number,
-      req.query.pageSize as number
+      Number(req.query.page),
+      Number(req.query.pageSize)
     );
     res.json({ data: result });
   })
@@ -120,7 +118,7 @@ router.get(
   asyncHandler(async (req, res) => {
     const result = await TaskService.getMyTasks(
       req.user!.userId,
-      req.query.status as string
+      req.query.status as TaskStatus
     );
     res.json({ data: result });
   })
@@ -138,8 +136,8 @@ router.get(
     const result = await TaskService.getTasksBySect(
       req.user!.sectId!,
       { 
-        status: req.query.status as string,
-        type: req.query.type as string,
+        status: req.query.status as TaskStatus,
+        type: req.query.type as TaskType,
       }
     );
     res.json({ data: result });
@@ -260,9 +258,7 @@ router.get(
   asyncHandler(async (req, res) => {
     const result = await WarService.getWarsBySect(
       req.params.sectId,
-      req.query.status as string,
-      req.query.page as number,
-      req.query.pageSize as number
+      req.query.status as WarStatus
     );
     res.json({ data: result });
   })

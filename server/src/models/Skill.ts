@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   HasMany,
   ForeignKey,
   BelongsTo,
@@ -39,6 +38,13 @@ export interface SkillCreationAttributes
   paranoid: true,
   timestamps: true,
   underscored: true,
+  indexes: [
+    { fields: ['name'] },
+    { fields: ['type'] },
+    { fields: ['rarity'] },
+    { fields: ['sect_id'] },
+    { fields: ['creator_id'] },
+  ],
 })
 export class Skill
   extends Model<SkillAttributes, SkillCreationAttributes>
@@ -51,21 +57,18 @@ export class Skill
   })
   declare id: string;
 
-  @Index
   @Column({
     type: DataType.STRING(100),
     allowNull: false,
   })
   declare name: string;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(SkillType)),
     allowNull: false,
   })
   declare type: SkillType;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(Rarity)),
     allowNull: false,
@@ -120,7 +123,6 @@ export class Skill
   declare requiredExp: number;
 
   @ForeignKey(() => Sect)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: true,
@@ -131,7 +133,6 @@ export class Skill
   declare sect?: Sect;
 
   @ForeignKey(() => User)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: true,
@@ -143,9 +144,6 @@ export class Skill
 
   @HasMany(() => DiscipleSkill, { foreignKey: 'skillId', as: 'discipleSkills' })
   declare discipleSkills?: DiscipleSkill[];
-
-  @HasMany(() => Trade, { foreignKey: 'itemId', as: 'trades' })
-  declare trades?: Trade[];
 
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;

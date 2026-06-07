@@ -101,6 +101,18 @@
 - Redis >= 7+
 - npm >= 9+
 
+### 测试账号
+
+数据库初始化后，可使用以下账号登录：
+
+| 用户名 | 密码 | 角色 | 门派 |
+|--------|------|------|------|
+| admin | 123456 | 武林盟主 | 华山派掌门 |
+| player1 | 123456 | 令狐冲 | 日月神教教主 |
+| player2 | 123456 | 岳不群 | 峨眉派掌门 |
+| player3 | 123456 | 任盈盈 | 武当派掌门 |
+| player4 | 123456 | 东方不败 | 少林派掌门 |
+
 ### 本地开发
 
 1. 启动数据库服务
@@ -129,11 +141,21 @@ npm run dev:server
 npm run dev:client
 ```
 
-### Docker 部署
+6. 访问应用
+- 前端: http://localhost:3000
+- 后端API: http://localhost:3001
+
+### Docker 一键部署
 
 ```bash
+# 一键启动所有服务（数据库、后端、前端）
 docker-compose up -d
+
+# 初始化数据库（首次启动需要）
+docker-compose exec server npm run db:init
 ```
+
+访问: http://localhost:8080
 
 ## 项目结构
 

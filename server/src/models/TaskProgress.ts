@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   ForeignKey,
   BelongsTo,
 } from 'sequelize-typescript';
@@ -59,7 +58,6 @@ export class TaskProgress
   declare id: string;
 
   @ForeignKey(() => SectTask)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -70,7 +68,6 @@ export class TaskProgress
   declare task?: SectTask;
 
   @ForeignKey(() => Disciple)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,

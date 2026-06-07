@@ -8,7 +8,8 @@ import type {
   SectPurpose,
 } from '@shared/types';
 
-export const formatSilver = (value: number): string => {
+export const formatSilver = (value: number | undefined | null): string => {
+  if (value === undefined || value === null) return '0';
   if (value >= 100000000) {
     return `${(value / 100000000).toFixed(2)}亿`;
   }
@@ -18,7 +19,8 @@ export const formatSilver = (value: number): string => {
   return value.toLocaleString();
 };
 
-export const formatPower = (value: number): string => {
+export const formatPower = (value: number | undefined | null): string => {
+  if (value === undefined || value === null) return '0';
   if (value >= 100000000) {
     return `${(value / 100000000).toFixed(2)}亿`;
   }
@@ -28,7 +30,8 @@ export const formatPower = (value: number): string => {
   return value.toLocaleString();
 };
 
-export const formatNumber = (value: number): string => {
+export const formatNumber = (value: number | undefined | null): string => {
+  if (value === undefined || value === null) return '0';
   return value.toLocaleString();
 };
 

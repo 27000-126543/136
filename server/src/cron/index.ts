@@ -1,4 +1,5 @@
 import cron from 'node-cron';
+import { Op } from 'sequelize';
 import { logger } from '@/config/logger';
 import { TaskService, ReportService, LeaderboardService } from '@/services';
 
@@ -77,7 +78,6 @@ export class CronScheduler {
   }
 
   private async runLoyaltyDecay(): Promise<void> {
-    const { Op } = await import('sequelize');
     const { Disciple } = await import('@/models');
     const { SectService } = await import('@/services');
     const { LOYALTY_DECAY_RATE } = await import('@shared/constants');
@@ -85,7 +85,6 @@ export class CronScheduler {
     const disciples = await Disciple.findAll({
       where: {
         loyalty: { [Op.gt]: 0 },
-        sectId: { [Op.ne]: null },
         isDefected: false,
       },
     });

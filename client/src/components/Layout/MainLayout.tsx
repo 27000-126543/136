@@ -103,7 +103,7 @@ const MainLayout: React.FC = () => {
       ],
     },
     {
-      key: '/reports',
+      key: '/reports-group',
       icon: <BarChartOutlined />,
       label: '报告',
       children: [

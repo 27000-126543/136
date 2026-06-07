@@ -1,8 +1,9 @@
+import 'reflect-metadata';
 import { sequelize } from '@/config/database';
 import { logger } from '@/config/logger';
 import { hashPassword } from '@/utils/crypto';
-import { User, UserRole, Sect, SectPurpose, SectStyle, Disciple, Building, BuildingType, Skill, SkillType, Rarity, SectTask, TaskType, TaskStatus, Trade, TradeType, TradeStatus, Announcement, AnnouncementType } from '@/models';
-import { Position } from '@shared/types';
+import { User, UserRole, Sect, Disciple, Building, Skill, SectTask, Trade, TradeStatus, Announcement, AnnouncementType } from '@/models';
+import { Position, SectPurpose, SectStyle, BuildingType, SkillType, Rarity, TaskType, TaskStatus, TradeType } from '@shared/types';
 
 const initDatabase = async (): Promise<void> => {
   try {
@@ -591,9 +592,7 @@ const initDatabase = async (): Promise<void> => {
         itemId: skills[0].id,
         itemName: '独孤九剑秘籍',
         price: 50000,
-        quantity: 1,
         status: TradeStatus.LISTED,
-        description: '华山派失传已久的独孤九剑秘籍，机缘巧合所得。',
       },
       {
         sellerId: users[3].id,
@@ -601,9 +600,7 @@ const initDatabase = async (): Promise<void> => {
         itemId: 'pill_1',
         itemName: '九转大还丹',
         price: 10000,
-        quantity: 3,
         status: TradeStatus.LISTED,
-        description: '武当秘制丹药，可恢复大量气血，提升内力。',
       },
       {
         sellerId: users[4].id,
@@ -611,9 +608,7 @@ const initDatabase = async (): Promise<void> => {
         itemId: skills[4].id,
         itemName: '易筋经手抄本',
         price: 80000,
-        quantity: 1,
         status: TradeStatus.LISTED,
-        description: '少林镇派神功易筋经的手抄本，珍贵无比。',
       },
       {
         sellerId: users[2].id,
@@ -621,9 +616,7 @@ const initDatabase = async (): Promise<void> => {
         itemId: 'material_1',
         itemName: '千年人参',
         price: 5000,
-        quantity: 5,
         status: TradeStatus.LISTED,
-        description: '深山老林采得的千年人参，可炼制高级丹药。',
       },
     ]);
 
@@ -634,22 +627,16 @@ const initDatabase = async (): Promise<void> => {
         type: AnnouncementType.SYSTEM,
         title: '武林大会即将召开',
         content: '一年一度的武林大会将于下月在华山召开，届时各大门派将齐聚一堂，切磋武艺。',
-        priority: 10,
-        expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
       },
       {
         type: AnnouncementType.TRADE,
         title: '稀有丹药上架',
         content: '武当派秘制九转大还丹已上架交易市场，数量有限，欲购从速！',
-        priority: 5,
-        expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
       },
       {
         type: AnnouncementType.WAR,
         title: '门派战预告',
         content: '日月神教向华山派发起了门派战，请双方做好准备！',
-        priority: 8,
-        expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
       },
     ]);
 

@@ -89,7 +89,10 @@ class RedisClient {
   }
 
   async zrevrange(key: string, start: number, stop: number, withScores = true): Promise<string[]> {
-    return this.client.zrevrange(key, start, stop, withScores ? 'WITHSCORES' : undefined);
+    if (withScores) {
+      return this.client.zrevrange(key, start, stop, 'WITHSCORES');
+    }
+    return this.client.zrevrange(key, start, stop);
   }
 
   async zscore(key: string, member: string): Promise<string | null> {

@@ -4,6 +4,8 @@ import { asyncHandler } from '@/middleware/errorHandler';
 import { validateBody, validateParams, validateQuery } from '@/middleware/validation';
 import { authenticate, requireSectMembership } from '@/middleware/auth';
 import { TradeService, ReportService, LeaderboardService } from '@/services';
+import { TradeType } from '@shared/types';
+import { RankType } from '@/services/LeaderboardService';
 
 const router = Router();
 
@@ -65,11 +67,10 @@ router.post(
   asyncHandler(async (req, res) => {
     const trade = await TradeService.listItem(
       req.user!.userId,
-      req.body.itemType,
+      req.body.itemType as TradeType,
       req.body.itemId,
       req.body.itemName,
-      req.body.price,
-      req.body.quantity
+      req.body.price
     );
     res.status(201).json({ data: trade, message: '物品已上架' });
   })
@@ -100,7 +101,7 @@ router.get(
   validateQuery(priceSuggestionSchema),
   asyncHandler(async (req, res) => {
     const suggestion = await TradeService.getPriceSuggestion(
-      req.query.itemType as string,
+      req.query.itemType as TradeType,
       req.query.itemName as string
     );
     res.json({ data: suggestion });
@@ -113,14 +114,12 @@ router.get(
   asyncHandler(async (req, res) => {
     const result = await TradeService.getMarketListings(
       {
-        itemType: req.query.itemType as string,
-        minPrice: req.query.minPrice as number,
-        maxPrice: req.query.maxPrice as number,
-        sortBy: req.query.sortBy as string,
-        sortOrder: req.query.sortOrder as string,
+        itemType: req.query.itemType as TradeType,
+        minPrice: Number(req.query.minPrice),
+        maxPrice: Number(req.query.maxPrice),
       },
-      req.query.page as number,
-      req.query.pageSize as number
+      Number(req.query.page),
+      Number(req.query.pageSize)
     );
     res.json({ data: result });
   })
@@ -145,8 +144,8 @@ router.get(
   asyncHandler(async (req, res) => {
     const result = await TradeService.getTradeHistory(
       req.user!.userId,
-      req.query.page as number,
-      req.query.pageSize as number
+      Number(req.query.page),
+      Number(req.query.pageSize)
     );
     res.json({ data: result });
   })
@@ -157,8 +156,8 @@ router.get(
   validateQuery(leaderboardSchema),
   asyncHandler(async (req, res) => {
     const result = await TradeService.getActiveBounties(
-      req.query.page as number,
-      req.query.pageSize as number
+      Number(req.query.page),
+      Number(req.query.pageSize)
     );
     res.json({ data: result });
   })
@@ -173,7 +172,7 @@ router.post(
       req.user!.userId,
       req.body.targetId,
       req.body.targetName,
-      req.body.reward,
+      { silver: req.body.reward },
       req.body.reason
     );
     res.status(201).json({ data: bounty, message: '悬赏已发布' });
@@ -200,8 +199,8 @@ router.get(
   asyncHandler(async (req, res) => {
     const result = await ReportService.getWeeklyReports(
       req.params.sectId,
-      req.query.page as number,
-      req.query.pageSize as number
+      Number(req.query.page),
+      Number(req.query.pageSize)
     );
     res.json({ data: result });
   })
@@ -245,8 +244,8 @@ router.get(
   validateQuery(leaderboardSchema),
   asyncHandler(async (req, res) => {
     const result = await LeaderboardService.getSectReputationLeaderboard(
-      req.query.page as number,
-      req.query.pageSize as number
+      Number(req.query.page),
+      Number(req.query.pageSize)
     );
     res.json({ data: result });
   })
@@ -257,8 +256,8 @@ router.get(
   validateQuery(leaderboardSchema),
   asyncHandler(async (req, res) => {
     const result = await LeaderboardService.getDiscipleLevelLeaderboard(
-      req.query.page as number,
-      req.query.pageSize as number
+      Number(req.query.page),
+      Number(req.query.pageSize)
     );
     res.json({ data: result });
   })
@@ -269,8 +268,8 @@ router.get(
   validateQuery(leaderboardSchema),
   asyncHandler(async (req, res) => {
     const result = await LeaderboardService.getWarWinRateLeaderboard(
-      req.query.page as number,
-      req.query.pageSize as number
+      Number(req.query.page),
+      Number(req.query.pageSize)
     );
     res.json({ data: result });
   })
@@ -281,8 +280,8 @@ router.get(
   validateQuery(leaderboardSchema),
   asyncHandler(async (req, res) => {
     const result = await LeaderboardService.getSectPowerLeaderboard(
-      req.query.page as number,
-      req.query.pageSize as number
+      Number(req.query.page),
+      Number(req.query.pageSize)
     );
     res.json({ data: result });
   })
@@ -293,12 +292,12 @@ router.get(
   authenticate,
   requireSectMembership,
   validateQuery(Joi.object({
-    type: Joi.string().valid('reputation', 'level', 'winrate', 'power').required(),
+    type: Joi.string().valid('sect_reputation', 'disciple_level', 'war_win_rate', 'sect_power').required(),
   })),
   asyncHandler(async (req, res) => {
     const rank = await LeaderboardService.getMySectRank(
       req.user!.sectId!,
-      req.query.type as string
+      req.query.type as RankType
     );
     res.json({ data: { rank } });
   })

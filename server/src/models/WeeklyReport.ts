@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   ForeignKey,
   BelongsTo,
 } from 'sequelize-typescript';
@@ -57,10 +56,10 @@ export interface WeeklyReportCreationAttributes
   timestamps: true,
   underscored: true,
   indexes: [
-    {
-      unique: true,
-      fields: ['sect_id', 'week_start', 'week_end'],
-    },
+    { unique: true, fields: ['sect_id', 'week_start', 'week_end'] },
+    { fields: ['sect_id'] },
+    { fields: ['week_start'] },
+    { fields: ['week_end'] },
   ],
 })
 export class WeeklyReport
@@ -75,7 +74,6 @@ export class WeeklyReport
   declare id: string;
 
   @ForeignKey(() => Sect)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -85,14 +83,12 @@ export class WeeklyReport
   @BelongsTo(() => Sect, { foreignKey: 'sectId', as: 'sect' })
   declare sect?: Sect;
 
-  @Index
   @Column({
     type: DataType.DATE,
     allowNull: false,
   })
   declare weekStart: Date;
 
-  @Index
   @Column({
     type: DataType.DATE,
     allowNull: false,

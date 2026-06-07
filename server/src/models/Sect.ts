@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   HasMany,
   ForeignKey,
   BelongsTo,
@@ -53,6 +52,13 @@ export interface SectCreationAttributes
   paranoid: true,
   timestamps: true,
   underscored: true,
+  indexes: [
+    { unique: true, fields: ['name'] },
+    { fields: ['purpose'] },
+    { fields: ['style'] },
+    { fields: ['total_power'] },
+    { unique: true, fields: ['master_id'] },
+  ],
 })
 export class Sect
   extends Model<SectAttributes, SectCreationAttributes>
@@ -65,7 +71,6 @@ export class Sect
   })
   declare id: string;
 
-  @Index({ unique: true })
   @Column({
     type: DataType.STRING(100),
     allowNull: false,
@@ -81,7 +86,6 @@ export class Sect
   })
   declare description?: string;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(SectPurpose)),
     allowNull: false,
@@ -89,7 +93,6 @@ export class Sect
   })
   declare purpose: SectPurpose;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(SectStyle)),
     allowNull: false,
@@ -107,7 +110,6 @@ export class Sect
   })
   declare reputation: number;
 
-  @Index
   @Column({
     type: DataType.BIGINT,
     allowNull: false,
@@ -129,7 +131,6 @@ export class Sect
   declare memberCount: number;
 
   @ForeignKey(() => User)
-  @Index({ unique: true })
   @Column({
     type: DataType.UUID,
     allowNull: false,

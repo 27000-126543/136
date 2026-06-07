@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   ForeignKey,
   BelongsTo,
 } from 'sequelize-typescript';
@@ -39,6 +38,12 @@ export interface WarReportCreationAttributes
   paranoid: true,
   timestamps: true,
   underscored: true,
+  indexes: [
+    { unique: true, fields: ['war_id'] },
+    { fields: ['attacker_sect_id'] },
+    { fields: ['defender_sect_id'] },
+    { fields: ['winner'] },
+  ],
 })
 export class WarReport
   extends Model<WarReportAttributes, WarReportCreationAttributes>
@@ -52,7 +57,6 @@ export class WarReport
   declare id: string;
 
   @ForeignKey(() => SectWar)
-  @Index({ unique: true })
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -63,7 +67,6 @@ export class WarReport
   declare war?: SectWar;
 
   @ForeignKey(() => Sect)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -74,7 +77,6 @@ export class WarReport
   declare attackerSect?: Sect;
 
   @ForeignKey(() => Sect)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -84,7 +86,6 @@ export class WarReport
   @BelongsTo(() => Sect, { foreignKey: 'defenderSectId', as: 'defenderSect' })
   declare defenderSect?: Sect;
 
-  @Index
   @Column({
     type: DataType.ENUM('attacker', 'defender', 'draw'),
     allowNull: false,

@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   ForeignKey,
   BelongsTo,
 } from 'sequelize-typescript';
@@ -47,6 +46,14 @@ export interface BountyCreationAttributes
   paranoid: true,
   timestamps: true,
   underscored: true,
+  indexes: [
+    { fields: ['target_id'] },
+    { fields: ['target_name'] },
+    { fields: ['issuer_id'] },
+    { fields: ['status'] },
+    { fields: ['created_at'] },
+    { fields: ['expires_at'] },
+  ],
 })
 export class Bounty
   extends Model<BountyAttributes, BountyCreationAttributes>
@@ -60,7 +67,6 @@ export class Bounty
   declare id: string;
 
   @ForeignKey(() => Sect)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -70,7 +76,6 @@ export class Bounty
   @BelongsTo(() => Sect, { foreignKey: 'targetId', as: 'target' })
   declare target?: Sect;
 
-  @Index
   @Column({
     type: DataType.STRING(100),
     allowNull: false,
@@ -78,7 +83,6 @@ export class Bounty
   declare targetName: string;
 
   @ForeignKey(() => User)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -100,7 +104,6 @@ export class Bounty
   })
   declare reason: string;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(BountyStatus)),
     allowNull: false,
@@ -108,7 +111,6 @@ export class Bounty
   })
   declare status: BountyStatus;
 
-  @Index
   @Column({
     type: DataType.DATE,
     allowNull: false,
@@ -116,7 +118,6 @@ export class Bounty
   })
   declare createdAt: Date;
 
-  @Index
   @Column({
     type: DataType.DATE,
     allowNull: false,

@@ -99,7 +99,7 @@ export class CacheManager {
   async invalidateSect(sectId: string): Promise<void> {
     await Promise.all([
       this.del(CACHE_KEYS.SECT_DETAILS(sectId)),
-      this.delPattern(`sect:list:*'),
+      this.delPattern(`sect:list:*`),
       this.delPattern(`disciple:list:${sectId}:*`),
       this.del(CACHE_KEYS.BUILDING_LIST(sectId)),
       this.delPattern(`skill:list:${sectId}:*`),

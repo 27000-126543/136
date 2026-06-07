@@ -3,13 +3,11 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   ForeignKey,
   BelongsTo,
 } from 'sequelize-typescript';
 import { TradeType } from '@shared/types';
 import { User } from './User';
-import { Skill } from './Skill';
 
 export enum TradeStatus {
   LISTED = 'listed',
@@ -43,6 +41,16 @@ export interface TradeCreationAttributes
   paranoid: true,
   timestamps: true,
   underscored: true,
+  indexes: [
+    { fields: ['seller_id'] },
+    { fields: ['buyer_id'] },
+    { fields: ['item_type'] },
+    { fields: ['item_id'] },
+    { fields: ['item_name'] },
+    { fields: ['price'] },
+    { fields: ['status'] },
+    { fields: ['listed_at'] },
+  ],
 })
 export class Trade
   extends Model<TradeAttributes, TradeCreationAttributes>
@@ -56,7 +64,6 @@ export class Trade
   declare id: string;
 
   @ForeignKey(() => User)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -67,7 +74,6 @@ export class Trade
   declare seller?: User;
 
   @ForeignKey(() => User)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: true,
@@ -77,32 +83,24 @@ export class Trade
   @BelongsTo(() => User, { foreignKey: 'buyerId', as: 'buyer' })
   declare buyer?: User;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(TradeType)),
     allowNull: false,
   })
   declare itemType: TradeType;
 
-  @ForeignKey(() => Skill)
-  @Index
   @Column({
-    type: DataType.UUID,
+    type: DataType.STRING(100),
     allowNull: false,
   })
   declare itemId: string;
 
-  @BelongsTo(() => Skill, { foreignKey: 'itemId', as: 'item' })
-  declare item?: Skill;
-
-  @Index
   @Column({
     type: DataType.STRING(200),
     allowNull: false,
   })
   declare itemName: string;
 
-  @Index
   @Column({
     type: DataType.BIGINT,
     allowNull: false,
@@ -112,7 +110,6 @@ export class Trade
   })
   declare price: number;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(TradeStatus)),
     allowNull: false,
@@ -120,7 +117,6 @@ export class Trade
   })
   declare status: TradeStatus;
 
-  @Index
   @Column({
     type: DataType.DATE,
     allowNull: false,

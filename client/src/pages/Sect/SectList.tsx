@@ -14,8 +14,8 @@ const SectList: React.FC = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<PaginatedResponse<Sect>>({
-    items: [],
-    total: 0,
+    rows: [],
+    count: 0,
     page: 1,
     pageSize: 10,
     totalPages: 0,
@@ -196,12 +196,12 @@ const SectList: React.FC = () => {
         <Table
           loading={loading}
           columns={columns}
-          dataSource={data.items}
+          dataSource={data.rows}
           rowKey="id"
           pagination={{
             current: data.page,
             pageSize: data.pageSize,
-            total: data.total,
+            total: data.count,
             showSizeChanger: true,
             showQuickJumper: true,
             showTotal: (total) => `共 ${total} 条`,

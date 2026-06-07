@@ -32,7 +32,7 @@ const Dashboard: React.FC = () => {
           setSect(sectData);
         }
         const tasksData = await taskApi.getMyTasks({ pageSize: 5 });
-        setRecentTasks(tasksData.items);
+        setRecentTasks(tasksData.rows || []);
       } catch {
         console.error('Failed to fetch dashboard data');
       } finally {
@@ -55,13 +55,13 @@ const Dashboard: React.FC = () => {
     },
     {
       title: '门派战力',
-      value: formatPower(sect?.power || 0),
+      value: formatPower(sect?.totalPower || 0),
       icon: <TrophyOutlined style={{ fontSize: 24, color: '#722ed1' }} />,
       color: '#722ed1',
     },
     {
-      title: '门派银两',
-      value: formatSilver(sect?.silver || 0),
+      title: '门派声望',
+      value: sect?.reputation || 0,
       icon: <ThunderboltOutlined style={{ fontSize: 24, color: '#faad14' }} />,
       color: '#faad14',
     },
@@ -154,7 +154,7 @@ const Dashboard: React.FC = () => {
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', color: '#666', fontSize: 12 }}>
                     <span>成员：{sect.memberCount}/{sect.maxMembers}</span>
-                    <span>掌门：{sect.leaderName}</span>
+                    <span>掌门：{sect.master?.nickname || '未知'}</span>
                   </div>
                 </div>
               </div>

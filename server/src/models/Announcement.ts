@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
 } from 'sequelize-typescript';
 
 export enum AnnouncementType {
@@ -31,6 +30,10 @@ export interface AnnouncementCreationAttributes
   paranoid: true,
   timestamps: true,
   underscored: true,
+  indexes: [
+    { fields: ['type'] },
+    { fields: ['related_id'] },
+  ],
 })
 export class Announcement
   extends Model<AnnouncementAttributes, AnnouncementCreationAttributes>
@@ -55,7 +58,6 @@ export class Announcement
   })
   declare content: string;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(AnnouncementType)),
     allowNull: false,
@@ -63,7 +65,6 @@ export class Announcement
   })
   declare type: AnnouncementType;
 
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: true,

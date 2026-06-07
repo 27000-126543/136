@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   ForeignKey,
   BelongsTo,
 } from 'sequelize-typescript';
@@ -50,7 +49,6 @@ export class DiscipleSkill
   declare id: string;
 
   @ForeignKey(() => Disciple)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -61,7 +59,6 @@ export class DiscipleSkill
   declare disciple?: Disciple;
 
   @ForeignKey(() => Skill)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,

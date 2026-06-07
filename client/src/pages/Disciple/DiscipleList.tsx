@@ -15,8 +15,8 @@ const DiscipleList: React.FC = () => {
   const { user } = useAuthStore();
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<PaginatedResponse<Disciple>>({
-    items: [],
-    total: 0,
+    rows: [],
+    count: 0,
     page: 1,
     pageSize: 10,
     totalPages: 0,
@@ -48,7 +48,7 @@ const DiscipleList: React.FC = () => {
     }
   }, [user?.sectId]);
 
-  const filteredData = data.items.filter((disciple) => {
+  const filteredData = (data.rows || []).filter((disciple) => {
     if (filters.keyword && !disciple.name.includes(filters.keyword)) {
       return false;
     }
@@ -194,7 +194,7 @@ const DiscipleList: React.FC = () => {
           pagination={{
             current: data.page,
             pageSize: data.pageSize,
-            total: data.total,
+            total: data.count,
             showSizeChanger: true,
             showQuickJumper: true,
             showTotal: (total) => `共 ${total} 条`,

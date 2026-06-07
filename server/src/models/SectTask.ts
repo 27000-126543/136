@@ -3,7 +3,6 @@ import {
   Column,
   Model,
   DataType,
-  Index,
   HasMany,
   ForeignKey,
   BelongsTo,
@@ -47,6 +46,15 @@ export interface SectTaskCreationAttributes
   paranoid: true,
   timestamps: true,
   underscored: true,
+  indexes: [
+    { fields: ['sect_id'] },
+    { fields: ['publisher_id'] },
+    { fields: ['type'] },
+    { fields: ['difficulty'] },
+    { fields: ['status'] },
+    { fields: ['accepted_by'] },
+    { fields: ['expires_at'] },
+  ],
 })
 export class SectTask
   extends Model<SectTaskAttributes, SectTaskCreationAttributes>
@@ -60,7 +68,6 @@ export class SectTask
   declare id: string;
 
   @ForeignKey(() => Sect)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -71,7 +78,6 @@ export class SectTask
   declare sect?: Sect;
 
   @ForeignKey(() => User)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: false,
@@ -81,7 +87,6 @@ export class SectTask
   @BelongsTo(() => User, { foreignKey: 'publisherId', as: 'publisher' })
   declare publisher?: User;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(TaskType)),
     allowNull: false,
@@ -100,7 +105,6 @@ export class SectTask
   })
   declare description?: string;
 
-  @Index
   @Column({
     type: DataType.INTEGER,
     allowNull: false,
@@ -130,7 +134,6 @@ export class SectTask
   })
   declare targetPosition: Position;
 
-  @Index
   @Column({
     type: DataType.ENUM(...Object.values(TaskStatus)),
     allowNull: false,
@@ -139,7 +142,6 @@ export class SectTask
   declare status: TaskStatus;
 
   @ForeignKey(() => User)
-  @Index
   @Column({
     type: DataType.UUID,
     allowNull: true,
@@ -155,7 +157,6 @@ export class SectTask
   })
   declare completedAt?: Date;
 
-  @Index
   @Column({
     type: DataType.DATE,
     allowNull: false,
